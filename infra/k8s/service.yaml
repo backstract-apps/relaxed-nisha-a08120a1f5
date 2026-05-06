@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: relaxed-nisha-a08120a1f5-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: relaxed-nisha-a08120a1f5
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

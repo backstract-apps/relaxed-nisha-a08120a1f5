@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: relaxed-nisha-a08120a1f5-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-b659ba-coll-761a805d88244f0986c9904ae5cbd14f/ # e.g. /infallible-naveen-... relaxed-nisha-a08120a1f5/
+  scaleTargetRef:
+    name: relaxed-nisha-a08120a1f5-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: relaxed-nisha-a08120a1f5-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
